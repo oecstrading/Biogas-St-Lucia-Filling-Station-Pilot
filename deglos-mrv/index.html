@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deglos Waste Reporting and MRV | GCFT</title>
+<style>
+:root{--ink:#172c29;--muted:#49625a;--line:#d5e0da;--green:#116752;--dark:#143b33;--paper:#f2f6f3;--amber:#764416}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}header{background:var(--dark);color:#fff;padding:35px 0 30px}header p{color:#e0efe7;max-width:72ch}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.2rem,5vw,4rem);margin:.3em 0}h2{font-size:2rem;margin:.05em 0 .45em}h3{margin:.1em 0 .55em}p{margin:.55em 0}.wrap{width:min(1180px,calc(100% - 34px));margin:auto}nav{background:white;border-bottom:1px solid var(--line)}nav .wrap,.actions,.filters{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:12px 0}a{color:var(--green);font-weight:650}main{padding:19px 0 32px}section{scroll-margin-top:12px;margin:18px 0;padding:clamp(15px,3vw,28px);background:white;border:1px solid var(--line);border-radius:13px}.notice{background:#fdf4e7;border:1px solid #e5cbab;color:#633a15;border-radius:8px;padding:12px 15px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}.card{border:1px solid var(--line);border-radius:9px;padding:12px;background:#f6faf7}.card span{display:block;font-size:.86rem;color:var(--muted)}.card strong{display:block;font-size:1.55rem;font-variant-numeric:tabular-nums}.table{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:.91rem}th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eaf3ed}td.num{text-align:right;font-variant-numeric:tabular-nums}button,select,input,textarea{font:inherit;border:1px solid #8ba69b;border-radius:6px;padding:6px 9px;background:#fff;color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover{background:#e2f0e8}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:var(--dark)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b36420;outline-offset:2px}.muted,small{color:var(--muted)}.flag{color:var(--amber);font-weight:700}.ok{color:var(--green);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:18px}details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-weight:700}.bars{display:grid;gap:4px;margin:12px 0}.barrow{display:grid;grid-template-columns:75px minmax(70px,1fr) 78px;align-items:center;gap:8px;font-size:.82rem}.track{height:12px;background:#e9f0eb;border-radius:3px}.fill{height:100%;background:#629587;border-radius:3px}.barrow.active .fill{background:var(--green)}.barrow button{padding:1px 4px;font-size:.82rem}.num{white-space:nowrap}footer{padding:0 0 24px;color:var(--muted)}@media print{header{background:white;color:#000;padding:4px 0}header p{color:#000}body{background:#fff;font-size:11pt}nav,.actions,.filters,.no-print{display:none!important}section{break-inside:auto;border:0;padding:8px 0}tr,.card{break-inside:avoid}.table{overflow:visible}}
+
+.summary{padding:0;overflow:hidden}.summary-intro{background:linear-gradient(125deg,#12392f,#235947);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:clamp(18px,3.5vw,42px);align-items:center}.summary h2{font-size:clamp(2rem,5vw,3.6rem);max-width:15ch}.summary-kicker,.summary-intro p{color:#d8eee2}.summary-kicker{font-size:.82rem;font-weight:750}.summary-intro a{color:#d5f5df}.summary-intro .summary-cta{background:#c5f4c8;color:#143b33;padding:8px 12px;border-radius:6px;text-decoration:none}.summary-chart{background:#163c33;border:1px solid #628b7f;border-radius:11px;padding:14px}.summary-chart svg{display:block;width:100%;max-height:230px}.summary>.cards,.summary>.grid{padding:0 clamp(14px,3vw,32px);margin:18px 0}.summary-panel{border:1px solid var(--line);border-radius:9px;padding:15px}.summary-bars>div{display:grid;grid-template-columns:75px minmax(35px,1fr) max-content;gap:9px;align-items:center;margin:9px 0;font-size:.87rem}.summary-track{height:12px;background:#e4eee8;border-radius:4px;overflow:hidden}.summary-track>div{height:100%;background:#21866b}.summary-panel:nth-child(2) .summary-track>div{background:#397c99}@media(max-width:720px){.summary-intro{grid-template-columns:1fr}}@media print{.summary-intro,.summary-chart{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>OECS Trading · Global Climate Finance Tracker</strong><h1>Deglos Waste Reporting and MRV</h1><p>Implementation demonstration for the Saint Lucia Solid Waste Management Authority and the Department of Sustainable Development.</p></div></header>
+<nav aria-label="Dashboard sections"><div class="wrap"><a href="#overview">Overview</a><a href="#buyer">Why GCFT</a><a href="#baseline">Public baseline</a><a href="#report">Monthly report</a><a href="#movement">Transfers and diversion</a><a href="#review">Review</a><a href="#sensors">Sensor operations</a><a href="#climate">GCF and carbon</a><a href="#exports">Exports and handover</a></div></nav>
+<main class="wrap">
+<div class="notice"><strong>Data provenance.</strong> The historical baseline uses SLSWMA’s published disposal summary. The three-month operating dataset, receipts, control totals and decisions are simulated. Inventory files are drafts for DSD review. No site methane emissions are calculated.</div>
+<section id="overview" class="summary" aria-labelledby="summaryTitle">
+ <div class="summary-intro"><div><p class="summary-kicker">GCFT · Saint Lucia landfill demonstration</p><h2 id="summaryTitle">From landfill readings to decisions</h2><p>Explore how GCFT reconciles waste records, flags monitoring gaps and prepares evidence for operating reports and climate investment decisions.</p><div class="actions"><a class="summary-cta" href="#sensors">Explore sensor operations</a><a href="#buyer">See why operators buy GCFT</a></div></div><div id="overviewHistory"></div></div>
+ <div id="overviewCards" class="cards"></div>
+ <div class="grid"><div class="summary-panel"><h3>Disposal reconciliation</h3><p class="muted">Simulated monthly records · metric tonnes</p><div id="overviewWaste"></div><a href="#review">Resolve the August ticket variance</a></div><div class="summary-panel"><h3>Carbon revenue sensitivity</h3><p class="muted">Illustrative gross annual revenue · USD</p><div id="overviewCarbon"></div><a href="#climate">Change climate and price assumptions</a></div></div>
+</section>
+<section id="buyer" aria-labelledby="buyerTitle">
+<h2 id="buyerTitle">Why GCFT</h2>
+<p><strong>Turn the equipment and records you already have into evidence your operations team, management and funding partners can use.</strong> GCFT brings sensor readings, corrective actions, weighbridge records and climate-finance analysis into one reporting workflow. For SLSWMA, the first purchase is a defined Deglos pilot with reports and measurable acceptance criteria.</p>
+<h3>How GCFT compares</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Solution</th><th scope="col">What buyers use it for</th><th scope="col">Where it fits with GCFT</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sensirion Nubo Sphere</th><td>Fixed-point methane sensing with wind context and vendor analytics for detection, localization and quantification.</td><td>Use a specialist system for continuous measurement and plume analytics. GCFT demonstrates how normalized readings can enter the same review workflow as other site records.</td></tr>
+<tr><th scope="row">SCS eTools and Remote Monitoring &amp; Control</th><td>Landfill-specific monitoring, trend analysis, exceedance follow-up, retest scheduling and SCADA control.</td><td>Choose specialist SCADA for equipment control. GCFT’s pilot brings read-only operations evidence together with waste reconciliation and climate-finance screening.</td></tr>
+<tr><th scope="row">GHGSat</th><td>Independent methane emission surveys from satellite and aircraft.</td><td>Use survey results to investigate or quantify emissions at the time of observation. GCFT can record the result, method and stated uncertainty alongside site activity and follow-up.</td></tr>
+<tr><th scope="row">GCFT</th><td>Evidence-linked reporting for landfill operations, waste inventories and investment planning.</td><td>Review a sensor exception, reconcile disposal and diversion, export inventory inputs and test GCF and carbon scenarios in the same dashboard.</td></tr>
+</tbody></table></div>
+<p class="muted">Comparison summarizes publicly documented uses. Confirm connectors, coverage and commercial terms with each provider.</p>
+<p><a href="https://sensirion.com/products/product-insights/trend-topics/emission-reduction">Sensirion</a> · <a href="https://www.scsengineers.com/scs-project-case-stu/scs-etools-rmc-landfill-monitoring-online-data-management-system/">SCS Engineers</a> · <a href="https://www.ghgsat.com/industries/landfill-methane-monitoring/">GHGSat</a></p>
+<h3>Problems solved and how to see the proof</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Buyer problem</th><th scope="col">GCFT feature and result</th><th scope="col">Try it</th></tr></thead>
+<tbody>
+<tr><th scope="row">A methane reading is elevated, but the follow-up is hard to trace.</th><td>Review the reading with wind context, assign an owner, record corrective work and close the event with a retest reference.</td><td><a href="#sensors">Review a sensor event</a></td></tr>
+<tr><th scope="row">Gaps and instrument issues undermine the daily report.</th><td>Flag missing intervals, calibration issues, duplicate readings and overlapping flare intervals. Export the accepted readings and the source batch.</td><td><a href="#sensorIssues">Inspect data quality</a></td></tr>
+<tr><th scope="row">Landfill and transfer records disagree.</th><td>Reconcile the monthly report against control totals. Match south-to-north transfers to receiving tickets and hold unsupported diversion claims.</td><td><a href="#movement">Check the transfer schedule</a> · <a href="#review">Resolve a ticket variance</a></td></tr>
+<tr><th scope="row">Management and national inventory teams need figures they can substantiate.</th><td>Export disposal by period and category, with source references, missing-data flags and a revision number.</td><td><a href="#exports">Download a draft inventory file</a></td></tr>
+<tr><th scope="row">A gas or organics project needs an investment case.</th><td>Test mitigation potential, GCF financing ratios, carbon-price sensitivity, Rio alignment and green and blue economy targets.</td><td><a href="#climate">Run an investment scenario</a></td></tr>
+</tbody></table></div>
+<div class="grid">
+<div><h3>What SLSWMA would buy first</h3><p>A proposed <strong>30-day file-based pilot</strong> for Deglos, using three months of authorized operating records, at a fee to be negotiated between the parties. The Authority and the Department of Sustainable Development can judge whether the report ties to source totals, exceptions have an owner and the inventory export meets agreed requirements. Scope is subject to procurement and applicable taxes.</p><p>Sensor onboarding and recurring service can be scoped against the equipment, data access and reporting schedule at each facility.</p></div>
+<div><h3>Estimate the value of staff time</h3><div class="filters"><label>Monthly hours today <input type="number" id="buyerBefore" min="0" value="24"></label><label>Monthly hours with GCFT <input type="number" id="buyerAfter" min="0" value="10"></label><label>Staff cost (EC$/hour) <input type="number" id="buyerRate" min="0" value="60"></label></div>
+<p id="buyerValue" aria-live="polite"></p><p class="muted">Illustrative staff capacity. Time the same reporting cycle during the pilot and compare the measured value with any proposed recurring fee.</p></div>
+</div>
+</section>
+<section id="baseline">
+<h2>Published disposal baseline</h2>
+<p class="muted">Deglos Sanitary Landfill, fiscal years 2004/05–2018/19. Historical values retain the source unit label “tons”. Select a fiscal year to inspect selected source categories.</p>
+<div class="grid"><div><h3>Annual disposal in source tons</h3><div class="bars" id="history"></div></div><div><h3 id="yearTitle"></h3><div class="cards" id="historicalTotal"></div><div id="categories"></div><p id="historicalNote" class="muted"></p><p><a href="https://www.sluswma.org/wp-content/uploads/2020/04/Waste-Disposal-Summary-for-Deglos-Sanitary-Landfill-2004-19.pdf">SLSWMA waste disposal summary, 2004–2019</a></p></div></div>
+</section>
+<section id="report">
+<h2>Monthly disposal report</h2>
+<div class="filters"><label for="period">Reporting period</label><select id="period"><option value="all">All three months</option><option>2026-07</option><option>2026-08</option><option>2026-09</option></select><span class="muted">Simulated operating data · metric tonnes (t)</span></div>
+<div id="cards" class="cards"></div>
+<div id="monthly"></div><p class="muted">Variance equals reported disposal minus the sample control total. Matched Vieux Fort dispatches are already represented by their Deglos receipt. Open dispatches are shown in the transfer schedule.</p>
+<details><summary>Inspect source tickets and category totals</summary><div class="grid"><div id="tickets"></div><div id="operatingCategories"></div></div></details>
+</section>
+<section id="movement">
+<h2>Transfer and diversion reconciliation</h2>
+<h3>Vieux Fort dispatches and Deglos receipts</h3><div id="transfer"></div>
+<h3>Diversion receiving evidence</h3><div id="diversion"></div>
+<p class="muted">Confirmed diversion uses receiver-accepted weight. Rejected tonnes remain visible. Dispatch-only loads stay pending until receiving evidence is available.</p>
+</section>
+<section id="review">
+<h2>Exception register and reviewer decisions</h2>
+<p>Use the sample corrected ticket to demonstrate a reviewer decision and report recalculation. The original row stays in the source register. All changes apply to this browser session.</p>
+<div id="exceptions"></div>
+<div class="actions no-print"><button class="primary" id="correct">Accept corrected ticket</button><button id="reset">Reset review</button></div>
+<p id="status" role="status"></p>
+<details open><summary>Decision history</summary><div id="audit"></div></details>
+</section>
+<section id="sensors">
+<h2>Landfill sensor operations</h2>
+<p class="notice">The default telemetry, locations, assets and events are simulated. Import a normalized JSON batch to test your own data locally. This dashboard provides operational screening. Use site-approved monitoring methods, limits and procedures for compliance and safety.</p>
+<div class="filters"><label>Facility <select id="sensorSite"></select></label><label>Day (UTC) <select id="sensorDay"></select></label><label>Ambient alert (ppm) <input id="sensorLimit" type="number" min="0" value="20"></label><label>Expected intervals per node/day <input id="sensorExpected" type="number" min="1" step="1" value="4"></label><label>Leachate screening level (m) <input id="leachateLimit" type="number" min="0" step="any" value="1.2"></label></div>
+<div id="sensorCards" class="cards"></div>
+<div class="grid"><div><h3>Monitoring locations</h3><div id="sensorMap"></div></div><div><h3>Ambient methane and wind</h3><div id="sensorTrend"></div><p class="muted">Wind direction is the direction it comes from. Point concentrations, survey flux and captured gas describe different measurements. This dashboard never converts ambient ppm to a facility emission rate.</p></div></div>
+<h3>Gas collection and flare performance</h3><div id="flareRows"></div>
+<p class="muted">Estimated methane destroyed for valid, non-overlapping observed intervals = dry Nm³/h × interval hours × CH₄ fraction × 0.716 kg/Nm³ × destruction efficiency when the flare is on. Sample normal conditions are 0 °C and 101.325 kPa. Confirm the meter basis, flare status and efficiency before reporting. A flare-off interval contributes zero destruction. Missing intervals are outside the estimate.</p>
+<h3>Leachate, wellfield and external surveys</h3><div id="fieldRows"></div>
+<h3>Data quality and corrective actions</h3><div id="sensorIssues"></div>
+<form id="sensorAction" class="no-print"><div class="filters"><label>Event <select id="sensorCase"></select></label><label>Action <select id="sensorStep"><option>Assign</option><option>Record corrective work</option><option>Close after retest</option></select></label><label>Owner or reviewer <input id="sensorOwner" required maxlength="80"></label><label>Work or retest evidence reference <input id="sensorNote" maxlength="160"></label><button>Record action</button></div></form>
+<p id="sensorMessage" role="status"></p><details><summary>Corrective-action history</summary><div id="sensorAudit"></div></details>
+<h3>Sensor data exchange</h3>
+<div class="actions"><button id="sampleFeed">Download sample feed JSON</button><button id="sensorExport">Download monitoring pack JSON</button><button id="sensorReload">Restore demo feed</button><label class="no-print">Import sensor batch JSON <input type="file" id="sensorImport" accept=".json,application/json"></label></div>
+<p class="muted">Use the sample feed as the schema for normalized exports from vendor APIs, gateways or a SCADA historian. Imported batches replace the current session dataset and action history. Export the monitoring pack first to retain your review work. Exports preserve source readings and action history. The demonstration runs in the browser without a live connection or remote equipment controls.</p>
+<details><summary>International benchmark and deployment requirements</summary>
+<table><thead><tr><th>Benchmark</th><th>Applied to GCFT</th></tr></thead><tbody>
+<tr><td><a href="https://sensirion.com/emission-reduction">Sensirion Nubo Sphere</a></td><td>Continuous methane monitoring with weather context and alerts. GCFT brings readings and data gaps into one review queue.</td></tr>
+<tr><td><a href="https://www.scsengineers.com/scs-project-case-stu/scs-etools-rmc-landfill-monitoring-online-data-management-system/">SCS landfill monitoring and data management</a></td><td>Flare, wellfield and leachate telemetry alongside exceptions, assigned corrective work and retest evidence.</td></tr>
+<tr><td><a href="https://www.ghgsat.com/industries/landfill-methane-monitoring/">GHGSat landfill monitoring</a></td><td>Independent airborne and satellite estimates recorded with method, timestamp and uncertainty where supplied. Individual survey estimates stay separate from continuous readings.</td></tr>
+</tbody></table>
+<p>For Deglos, start with an inventory of operator-owned devices, approved data access, schedules and units. Agree calibration requirements and escalation ownership. For another site, configure its own timezone, alert rules and reporting calendar before production. Add scheduled read-only vendor feeds, persistent access controls, durable audit storage and notification delivery during deployment.</p>
+</details>
+</section>
+<section id="climate">
+<h2>GCF and carbon opportunity assessment</h2>
+<p class="notice">Illustrative investment scenario · USD. Assumptions below are separate from both the published Deglos baseline and the sample operating reports. No GCF approval, carbon issuance or sale is represented.</p>
+<div id="climateInputs" class="cards"></div>
+<div id="climateCards" class="cards" aria-live="polite"></div>
+<div id="gcfResults"></div>
+<details><summary>Calculation methods and GCF investment criteria</summary>
+<p>Organics reduction = annual eligible feedstock × (baseline factor − treatment factor) − leakage. Gas reduction = incremental methane destroyed × GWP − project emissions and leakage. Enter gas destruction above the applicable baseline with the effect of organics diversion already reflected in the gas forecast. The two pathways must use consistent, non-overlapping boundaries before aggregation.</p>
+<p>Lifetime impact assumes constant annual performance. GCF cost per tonne uses requested GCF financing divided by lifetime net reductions. Credit volume applies an illustrative screening haircut to positive combined reductions and rounds down. Gross revenue equals modeled whole credits × price. Net revenue here deducts annual MRV and transaction costs only. Capital, operating, financing, taxes and timing remain outside that net figure. A formal model would include annual ramp-up and cash flows for financial and economic returns.</p>
+<div id="criteria"></div></details>
+<h3>Carbon-credit price sensitivity</h3><div id="carbonCases"></div>
+<p>Assess composting under <a href="https://verra.org/methodologies/avoidance-of-methane-emissions-through-composting/">AMS-III.F</a> and gas destruction under <a href="https://verra.org/methodologies/vmr0016-flaring-or-use-of-landfill-gas-acm0001-revision-v1-0/">VMR0016</a> as candidate pathways. Confirm methodology applicability, additionality, credit ownership, monitoring, independent validation and verification, registry issuance and any applicable host-country authorization or claims rules. The screening haircut is a scenario assumption.</p>
+<h3>Green and blue economy indicators</h3><div id="economy"></div>
+<h3>Rio marker screening</h3>
+<p>Score each objective by activity. 0 means not targeted, 1 means significant and 2 means principal. The default scenarios show what project documentation would need to support. Marker scores do not determine grant eligibility or financing percentages.</p>
+<div id="rioInputs" class="table"></div><div id="rioResults"></div>
+<p class="muted">GCF indicator definitions and reporting framework should be confirmed with the Accredited Entity for the intended submission. Deduplicate beneficiary cohorts and document counting and disaggregation rules before reporting.</p>
+<p><a href="https://www.greenclimate.fund/access-funding/project-approval-process/investment-framework">GCF investment framework</a> · <a href="https://www.greenclimate.fund/about/governance/policies-and-strategies/results-monitoring-evaluation">GCF results frameworks</a> · <a href="https://one.oecd.org/document/DCD/DAC/STAT%282025%2950/REV2/en/pdf">OECD Rio marker guidance</a> · <a href="https://unfccc.int/node/645604">Saint Lucia NDC 3.0</a></p>
+<div class="actions"><button class="primary" id="climateDownload">Download climate assessment JSON</button><button id="climateReset">Reset assumptions</button></div>
+</section>
+<section id="exports">
+<h2>Exports and handover</h2>
+<p>Use the reporting-period filter for the report and CSV exports. The evidence pack contains all three periods and the retained sample inputs.</p>
+<div class="actions"><button class="primary" id="inventory">Download inventory CSV</button><button id="management">Download monthly report CSV</button><button id="evidence">Download evidence pack JSON</button><button id="print">Print reporting pack</button></div>
+<details open><summary>Inventory field dictionary and source index</summary>
+<div id="dictionary"></div>
+<p class="muted">Provenance key <strong>SIM-WB</strong> is the embedded weighbridge fixture. <strong>SIM-CTRL</strong> is the monthly control schedule. <strong>SIM-TR</strong> and <strong>SIM-DV</strong> are transfer and diversion fixtures. <strong>SIM-CORR</strong> is the sample corrected ticket. Composition data were outside this fixture. DSD would confirm the production template and methodology.</p></details>
+<div class="grid"><div><h3>Staff walkthrough</h3><ol><li>Inspect the historical baseline and open its source.</li><li>Filter to August and trace the variance to the held ticket.</li><li>Accept the corrected ticket and confirm the control variance clears.</li><li>Check the open transfer and pending diversion. Download the draft inventory file and evidence pack.</li></ol></div>
+<div><h3>Staff time and value scenario</h3><div class="filters"><label>Before <input id="before" type="number" min="0" value="24" size="4"></label><label>After <input id="after" type="number" min="0" value="10" size="4"></label><label>EC$/hour <input id="rate" type="number" min="0" value="60" size="4"></label></div><p id="savings" aria-live="polite"></p><p class="muted">Illustrative staff capacity. The live pilot would time preparation and review for the same reporting period.</p></div></div>
+</section>
+</main><footer class="wrap">Prepared by B. Cuthbert John · The OECS Trading &amp; Investment Company LLC</footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const periods = ['2026-07','2026-08','2026-09'];
+const totals = [48061.6,53127,55609,61502.3,61590.9,61839.1,58971.2,47283.6,52743,53505,51587.4,52254.2,61289.4,51184.3,58092.2];
+const historical = {
+ 'Plastics':[6.8,28.9,46.8,63.1,93.7,70.7,30.8,0,33.2,null,null,null,null,null,null],
+ 'Green':[3368.9,3950,5270.5,4936.5,3052.3,5166.4,7178.1,3589.3,6600.4,5903.5,5810.7,4904.3,5421,3590.7,5132],
+ 'Residential/Institutional':[23799.7,21556.1,22380,22962.8,23676,18691.6,23402.6,20290.6,20811.9,21381.7,20937.8,20423.3,20739.2,21160,20589],
+ 'Commercial':[10144,11992.5,10503,15427.6,15958,16136.6,11881.3,11126.8,11410.8,7777.1,7477.8,8499.7,10119.6,8145.7,9207.6]
+};
+const sourceTickets = [
+ ['WB-701','2026-07','Mixed municipal',13.2,''],['WB-702','2026-07','Green',4.6,''],['WB-703','2026-07','Mixed municipal',8.1,'TR-701'],
+ ['WB-801','2026-08','Mixed municipal',12.4,''],['WB-802','2026-08','Green',null,''],['WB-803','2026-08','Mixed municipal',7.9,'TR-801'],
+ ['WB-803','2026-08','Mixed municipal',7.9,'TR-801'],
+ ['WB-901','2026-09','Mixed municipal',14.2,''],['WB-902','2026-09','Green',0,''],['WB-903','2026-09','Mixed municipal',8.3,'TR-901']
+].map(([id,period,category,weight,transfer],i)=>({row:i+1,id,period,category,weight,transfer,source:'SIM-WB'}));
+const controls = {'2026-07':25.9,'2026-08':23.5,'2026-09':22.5};
+const transfers = [['TR-701','2026-07',8.1],['TR-801','2026-08',7.9],['TR-901','2026-09',8.3],['TR-902','2026-09',6.7]];
+const diversions = [['DV-701','2026-07','Organics',2.6,2.3,0.3,'RC-701'],['DV-801','2026-08','Cardboard',1.5,1.5,0,'RC-801'],['DV-901','2026-09','Organics',3.2,null,null,'']];
+const correction = {ticket:'WB-802',weight:3.2,source:'SIM-CORR',reference:'COR-802'};
+let decision = null;
+let historicalIndex = 14;
+const fmt = new Intl.NumberFormat('en',{maximumFractionDigits:2});
+const f = n => n === null ? 'Unrecorded' : fmt.format(n);
+const sum = values => Math.round(values.reduce((a,b)=>a+(b??0),0)*100)/100;
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const active = () => byId('period').value === 'all' ? periods : [byId('period').value];
+function table(headers, rows){
+ return '<div class="table"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function card(name,value){return '<div class="card"><span>'+esc(name)+'</span><strong>'+esc(value)+'</strong></div>';}
+function year(i){return (2004+i)+'/'+String(2005+i).slice(-2);}
+function showHistory(){
+ byId('history').innerHTML=totals.map((v,i)=>'<div class="barrow '+(i===historicalIndex?'active':'')+'"><button data-year="'+i+'" aria-pressed="'+(i===historicalIndex)+'">'+year(i)+'</button><div class="track" aria-hidden="true"><div class="fill" style="width:'+v/65000*100+'%"></div></div><span class="num">'+f(v)+'</span></div>').join('');
+ byId('yearTitle').textContent=year(historicalIndex)+' source detail';
+ byId('historicalTotal').innerHTML=card('Published total, source tons',f(totals[historicalIndex]));
+ byId('categories').innerHTML=table(['Selected category','Source tons'],Object.entries(historical).map(([name,v])=>[name,f(v[historicalIndex])]));
+ byId('historicalNote').textContent='Selected categories are a subset of the published total. A reported zero is numeric. A dash in the source is displayed as unrecorded.';
+}
+function ticketRegister(){
+ const seen = new Set();
+ return sourceTickets.map(ticket=>{
+  const key=ticket.period+'|'+ticket.id;
+  const duplicate=seen.has(key);
+  seen.add(key);
+  const corrected=ticket.id===correction.ticket && Boolean(decision);
+  const weight=corrected?correction.weight:ticket.weight;
+  return {...ticket,weight,status:duplicate?'Duplicate excluded':corrected?'Correction accepted':weight===null?'Held for evidence':'Included',
+   evidence:corrected?correction.reference:'SIM-WB row '+ticket.row};
+ });
+}
+function accepted(t){return t.status==='Included'||t.status==='Correction accepted';}
+function results(selected){
+ const register=ticketRegister();
+ return selected.map(period=>{
+  const tickets=register.filter(t=>t.period===period);
+  const included=tickets.filter(accepted);
+  const dispatches=transfers.filter(t=>t[1]===period).map(([id,p,weight])=>{
+   const receipt=included.find(t=>t.transfer===id);
+   return [id,p,weight,receipt?.id??'',receipt?.weight??null,!receipt?'Awaiting receipt':receipt.weight===weight?'Matched':'Weight variance'];
+  });
+  const diversion=diversions.filter(d=>d[1]===period);
+  const reported=sum(included.map(t=>t.weight));
+  return {period,tickets,included,dispatches,diversion,reported,control:controls[period],
+   variance:sum([reported,-controls[period]]),diverted:sum(diversion.map(d=>d[4]))};
+ });
+}
+function categoryRows(r){
+ return Array.from(new Set(r.tickets.map(t=>t.category))).map(category=>{
+  const all=r.tickets.filter(t=>t.category===category);
+  const valid=all.filter(accepted);
+  const held=all.some(t=>t.status==='Held for evidence');
+  return {period:r.period,category,tonnes:valid.length?sum(valid.map(t=>t.weight)):null,
+   coverage:held?(valid.length?'Partial':'Missing'):'Complete in sample',references:valid.map(t=>t.id+'/'+t.evidence).join(' | ')};
+ });
+}
+function render(){
+ const data=results(active());
+ const cats=data.flatMap(categoryRows);
+ const pending=data.flatMap(r=>r.dispatches).filter(t=>t[5]!=='Matched').length;
+ const variance=sum(data.map(r=>r.variance));
+ byId('cards').innerHTML=card('Reported disposal · t',f(sum(data.map(r=>r.reported))))+card('Control total · t',f(sum(data.map(r=>r.control))))+
+  card('Control variance · t',f(variance))+card('Verified diversion · t',f(sum(data.map(r=>r.diverted))))+card('Open transfer exceptions',pending);
+ byId('monthly').innerHTML=table(['Period','Reported t','Control t','Variance t','Reconciliation'],data.map(r=>[r.period,f(r.reported),f(r.control),f(r.variance),r.variance===0?'Ties to control':'Review required']));
+ byId('tickets').innerHTML=table(['Ticket','Category','Weight t','Disposition','Evidence'],data.flatMap(r=>r.tickets).map(t=>[t.id,t.category,f(t.weight),t.status,t.evidence]));
+ byId('operatingCategories').innerHTML=table(['Period','Category','Tonnes','Coverage'],cats.map(c=>[c.period,c.category,f(c.tonnes),c.coverage]));
+ byId('transfer').innerHTML=table(['Dispatch','Period','Dispatch t','Receipt','Receipt t','Status'],data.flatMap(r=>r.dispatches).map(t=>[t[0],t[1],f(t[2]),t[3]||'Pending',t[4]===null?'Pending':f(t[4]),t[5]]));
+ byId('diversion').innerHTML=table(['Dispatch','Period','Material','Sent t','Accepted t','Rejected t','Receipt'],data.flatMap(r=>r.diversion).map(d=>[d[0],d[1],d[2],f(d[3]),d[4]===null?'Pending':f(d[4]),d[5]===null?'Pending':f(d[5]),d[6]||'Awaiting evidence']));
+ const exceptions=[
+  ['2026-08','WB-802','Missing weight',decision?'Resolved by COR-802':'Open · held from reported total'],
+  ['2026-08','WB-803','Repeated ticket', 'Duplicate row excluded · source row 7 retained'],
+  ['2026-09','TR-902','Unmatched dispatch','Open · receipt required'],
+  ['2026-09','DV-901','Missing diversion receipt','Open · receiver acceptance pending']
+ ].filter(e=>active().includes(e[0]));
+ byId('exceptions').innerHTML=exceptions.length?table(['Period','Record','Issue','Disposition'],exceptions):'<p>No sample exceptions for this period.</p>';
+ byId('correct').disabled=Boolean(decision)||!active().includes('2026-08');
+ byId('reset').disabled=!decision;
+ byId('audit').innerHTML=table(['Actor','Record','Action','Evidence'],[
+  ['GCFT validation','WB-803','Excluded repeated row','SIM-WB row 7'],
+  ['GCFT validation','WB-802','Held missing weight','SIM-WB row 5'],
+  ...(decision?[[decision.actor,'WB-802','Accepted 3.2 t on '+decision.at,correction.reference]]:[])
+ ]);
+}
+const dictionary=[
+ ['reporting_period, waste_category','Month and sample category mapping'],
+ ['disposal_t, unit','Reported disposal in metric tonnes. Blank means unavailable. Numeric 0 means recorded zero.'],
+ ['coverage, estimation_status','Category coverage and whether an estimate was applied. No estimation applied in the sample.'],
+ ['evidence_references, dataset','Ticket IDs and evidence references, with simulated provenance.'],
+ ['revision, review_state','Working revision and draft review scope.'],
+ ['composition_reference','Composition-study reference if available. Blank in the fixture.']
+];
+function download(name,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const link=document.createElement('a');
+ link.href=url; link.download=name; link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csv(name, rows){
+ download(name,rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+}
+byId('history').onclick=e=>{
+ const button=e.target.closest('button[data-year]');
+ if(button){historicalIndex=Number(button.dataset.year);showHistory();byId('history').querySelector('[data-year="'+historicalIndex+'"]').focus();}
+};
+byId('period').onchange=render;
+byId('correct').onclick=()=>{
+ decision={actor:'Demo reviewer',at:new Date().toISOString(),action:'Accepted sample correction',reference:correction.reference};
+ render();renderOverview();
+ byId('status').textContent='Sample correction accepted. August now reconciles to 23.5 t. The review history retains the original held record.';
+};
+byId('reset').onclick=()=>{
+ decision=null; render();renderOverview();
+ byId('status').textContent='Sample review reset. The August ticket is held for evidence.';
+};
+byId('inventory').onclick=()=>csv('Deglos_Draft_Inventory_SIMULATED.csv',[
+ ['reporting_period','waste_category','disposal_t','unit','coverage','estimation_status','evidence_references','dataset','revision','review_state','composition_reference'],
+ ...results(active()).flatMap(categoryRows).map(c=>[c.period,c.category,c.tonnes,'metric tonnes',c.coverage,'No estimate',c.references,'SIMULATED',decision?2:1,'Draft for DSD review',''])
+]);
+byId('management').onclick=()=>csv('Deglos_Monthly_Report_SIMULATED.csv',[
+ ['period','disposal_t','control_t','variance_t','confirmed_diversion_t','dataset'],
+ ...results(active()).map(r=>[r.period,r.reported,r.control,r.variance,r.diverted,'SIMULATED'])
+]);
+byId('evidence').onclick=()=>download('Deglos_Evidence_Pack_SIMULATED.json',JSON.stringify({
+ dataset:'SIMULATED',unit:'metric tonnes',sourceTickets,controls,transfers,diversions,correction,decision,dictionary,results:results(periods)
+},null,2),'application/json');
+byId('print').onclick=()=>window.print();
+function savings(){
+ const [before,after,rate]=['before','after','rate'].map(id=>Math.max(0,Number(byId(id).value)||0));
+ const hours=(before-after)*12;
+ byId('savings').textContent=hours>=0?f(hours)+' hours returned annually · EC$'+f(hours*rate)+' in staff capacity':f(-hours)+' additional hours annually · EC$'+f(-hours*rate)+' in staff capacity required';
+}
+['before','after','rate'].forEach(id=>byId(id).oninput=savings);
+byId('dictionary').innerHTML=table(['Field','Definition'],dictionary);
+showHistory();render();savings();
+const climateFields = [
+ ['organics','Eligible organics diverted · t/year',3000],
+ ['base','Organics baseline · tCO₂e/t',0.65],
+ ['treatment','Organics project emissions · tCO₂e/t',0.15],
+ ['organicsLeak','Organics leakage · tCO₂e/year',100],
+ ['gas','Incremental CH₄ destroyed · t/year',100],
+ ['gwp','Methane GWP · tCO₂e/t CH₄',28],
+ ['gasCosts','Gas project emissions and leakage · tCO₂e/year',200],
+ ['years','Impact years',10],
+ ['gcf','Requested GCF financing · USD',1500000],
+ ['cofinance','Co-financing · USD',750000],
+ ['haircut','Crediting scenario haircut · %',20],
+ ['low','Low price · USD/credit',5],
+ ['mid','Base price · USD/credit',12],
+ ['high','High price · USD/credit',25],
+ ['creditCost','Annual crediting and MRV costs · USD',15000],
+ ['direct','Direct adaptation beneficiaries',250],
+ ['indirect','Additional indirect beneficiaries',750],
+ ['population','Reference population',20000],
+ ['compost','Annual usable compost · t',900],
+ ['jobs','Green jobs · full-time equivalents',8],
+ ['water','Leachate treated · m³/year',12000],
+ ['intercept','Waste intercepted before waterways · t/year',25]
+];
+const rioActivities = [
+ ['organics','Organics diversion',2,0,0,'Methane reduction is the assumed primary objective. Document the landfill baseline and treatment plan.'],
+ ['gas','Landfill gas capture and destruction',2,0,0,'Methane destruction is the assumed primary objective. Document metering, baseline and destruction efficiency.'],
+ ['leachate','Climate-resilient leachate controls',0,1,0,'A positive adaptation marker requires documented climate risk, explicit adaptation intent and linked design measures.'],
+ ['plastic','Waterway litter interception',0,0,0,'A blue economy benefit alone does not establish a biodiversity or climate objective.']
+];
+const markerLabels=['0 · Not targeted','1 · Significant','2 · Principal'];
+const criteria=[
+ ['Impact potential','Lifetime net emissions and adaptation beneficiary estimates. Validate baseline, forecast and attribution.'],
+ ['Paradigm shift potential','A repeatable reporting and diversion model. Document scale-up pathway, financing and institutional ownership.'],
+ ['Sustainable development potential','Compost, green jobs and waterway protection. Document safeguards, gender outcomes and monitoring.'],
+ ['Needs of recipient','Document climate exposure, financing barriers and constraints with country and site evidence.'],
+ ['Country ownership','Confirm NDA and Accredited Entity engagement, policy fit, project ownership and consultations.'],
+ ['Efficiency and effectiveness','Cost per tonne and co-finance ratio shown. Add economic/financial returns where applicable.']
+];
+byId('climateInputs').innerHTML=climateFields.map(([key,label,value])=>'<label class="card"><span>'+esc(label)+'</span><input style="width:100%" type="number" id="cl-'+key+'" min="0" '+(key==='haircut'?'max="100" ':'')+'step="any" value="'+value+'"></label>').join('');
+function markerSelect(key,index,value){
+ return '<select id="rio-'+key+'-'+index+'" aria-label="'+esc(key+' '+['mitigation','adaptation','biodiversity'][index])+'">'+markerLabels.map((label,i)=>'<option value="'+i+'" '+(i===value?'selected':'')+'>'+label+'</option>').join('')+'</select>';
+}
+byId('rioInputs').innerHTML='<table><thead><tr><th>Activity</th><th>Mitigation</th><th>Adaptation</th><th>Biodiversity</th></tr></thead><tbody>'+rioActivities.map(([key,name,...scores])=>'<tr><th scope="row">'+esc(name)+'</th>'+scores.slice(0,3).map((score,i)=>'<td>'+markerSelect(key,i,score)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function climateModel(inputs){
+ const organicsNet=inputs.organics*(inputs.base-inputs.treatment)-inputs.organicsLeak;
+ const gasNet=inputs.gas*inputs.gwp-inputs.gasCosts;
+ const annualNet=organicsNet+gasNet;
+ const lifetimeNet=annualNet*inputs.years;
+ const credits=Math.floor(Math.max(0,annualNet)*(1-inputs.haircut/100)+1e-9);
+ const finance=inputs.gcf+inputs.cofinance;
+ const beneficiaries=inputs.direct+inputs.indirect;
+ return {organicsNet,gasNet,annualNet,lifetimeNet,credits,finance,beneficiaries,
+  gcfPerTonne:lifetimeNet>0?inputs.gcf/lifetimeNet:null,
+  totalPerTonne:lifetimeNet>0?finance/lifetimeNet:null,
+  leverage:inputs.gcf>0?inputs.cofinance/inputs.gcf:null,
+  beneficiaryShare:inputs.population>0&&beneficiaries<=inputs.population?100*beneficiaries/inputs.population:null,
+  breakEven:credits>0?inputs.creditCost/credits:null,
+  cases:['low','mid','high'].map(key=>({key,price:inputs[key],gross:credits*inputs[key],net:credits*inputs[key]-inputs.creditCost}))};
+}
+function showClimate(){
+ const inputs=Object.fromEntries(climateFields.map(([key])=>{
+  const n=Math.max(0,Number(byId('cl-'+key).value)||0);
+  return [key,key==='haircut'?Math.min(100,n):n];
+ }));
+ const m=climateModel(inputs);
+ const usd=n=>n===null?'Unavailable':'US$'+f(n);
+ const rio=rioActivities.map(([key,activity,,, ,rationale])=>({activity,mitigation:Number(byId('rio-'+key+'-0').value),adaptation:Number(byId('rio-'+key+'-1').value),biodiversity:Number(byId('rio-'+key+'-2').value),rationale}));
+ byId('climateCards').innerHTML=card('Lifetime net impact · tCO₂e',f(m.lifetimeNet))+card('Modeled credits / year',f(m.credits))+card('Base gross revenue / year',usd(m.cases[1].gross))+card('GCF cost / lifetime tCO₂e',usd(m.gcfPerTonne));
+ const results=[
+  ['Mitigation · annual net reductions',f(m.annualNet)+' tCO₂e','Organics '+f(m.organicsNet)+' plus gas '+f(m.gasNet)+' tCO₂e/year.'],
+  ['Mitigation · lifetime net reductions',f(m.lifetimeNet)+' tCO₂e','Annual net × '+f(inputs.years)+' years.'],
+  ['Adaptation · direct / additional indirect',f(inputs.direct)+' / '+f(inputs.indirect),'Illustrative unique people. Gender and vulnerability breakdowns require evidence.'],
+  ['Adaptation · share of reference population',m.beneficiaryShare===null?'Unavailable':f(m.beneficiaryShare)+'%','Unique beneficiaries ÷ reference population. Unavailable if population is missing or smaller than the beneficiary count.'],
+  ['Financing · GCF / co-financing / total',usd(inputs.gcf)+' / '+usd(inputs.cofinance)+' / '+usd(m.finance),'Illustrative project financing. Confirm instruments and commitments.'],
+  ['Efficiency · co-financing per GCF dollar',m.leverage===null?'Unavailable':f(m.leverage)+' : 1','Co-financing ÷ requested GCF financing.'],
+  ['Efficiency · total cost per lifetime tonne',usd(m.totalPerTonne),'Total financing ÷ positive lifetime net reductions.']
+ ];
+ byId('gcfResults').innerHTML=table(['GCF screening metric','Result','Basis and evidence'],results);
+ byId('criteria').innerHTML=table(['Investment criterion','Evidence required'],criteria);
+ byId('carbonCases').innerHTML=table(['Price case','Price per credit','Gross / year','Net after crediting costs / year'],m.cases.map(({key,price,gross,net})=>[key,usd(price),usd(gross),usd(net)]))+ '<p>Break-even price for annual crediting and MRV costs: '+usd(m.breakEven)+' per credit.</p>';
+ const economy=[
+  ['Green','Organics diverted',inputs.organics,'t/year','Accepted weights and receiving records'],
+  ['Green','Compost produced for use',inputs.compost,'t/year','Batch production and quality logs'],
+  ['Green','Green jobs',inputs.jobs,'FTE','Payroll or contractor records'],
+  ['Blue','Leachate treated',inputs.water,'m³/year','Flow and laboratory records. Measure effluent quality separately.'],
+  ['Blue','Waste intercepted before waterways',inputs.intercept,'t/year','Weighed collection records with locations and destinations']
+ ];
+ byId('economy').innerHTML=table(['Economy','Indicator','Scenario target','Unit','Means of verification'],economy.map(row=>row.map(v=>typeof v==='number'?f(v):v)));
+ byId('rioResults').innerHTML=table(['Activity','Mitigation','Adaptation','Biodiversity','Evidence for review'],rio.map(r=>[r.activity,r.mitigation,r.adaptation,r.biodiversity,r.rationale]));
+ return {status:'Illustrative screening only',currency:'USD',inputs,calculated:m,gcfResults:results,investmentCriteria:criteria,economy,rio};
+}
+byId('climateInputs').oninput=showClimate;
+byId('rioInputs').onchange=showClimate;
+byId('climateDownload').onclick=()=>download('Deglos_Climate_Assessment_ILLUSTRATIVE.json',JSON.stringify(showClimate(),null,2),'application/json');
+byId('climateReset').onclick=()=>{
+ climateFields.forEach(([key,,value])=>{byId('cl-'+key).value=value;});
+ rioActivities.forEach(([key,,...scores])=>scores.slice(0,3).forEach((score,i)=>{byId('rio-'+key+'-'+i).value=score;}));
+ showClimate();renderOverview();
+};
+showClimate();
+const sampleTelemetry = [];
+for(const [site,offset] of [['Deglos demo',0],['Reference site demo',5]]){
+ for(const [i,h] of [0,6,12,18].entries()){
+  const time='2026-09-15T'+String(h).padStart(2,'0')+':00:00Z';
+  for(const [asset,ppm,x,y] of [['Perimeter north',[3,4,29,9][i]+offset,24,22],['Perimeter south',[4,5,8,6][i]+offset,76,70]]){
+   if(asset==='Perimeter south'&&i===2)continue;
+   sampleTelemetry.push({site,time,asset,kind:'ambient',ppm,x,y,windSpeed:[1,2,3,2][i],windFrom:[40,55,70,90][i],quality:i===3&&asset==='Perimeter south'?'calibration_due':'valid'});
+  }
+  sampleTelemetry.push({site,time,asset:'Flare 1',kind:'flare',flow:160+10*i,methanePct:48,efficiencyPct:98,hours:6,running:i!==2,quality:'valid'});
+ }
+ const time='2026-09-15T12:00:00Z';
+ sampleTelemetry.push({site,time,asset:'Sump 1',kind:'leachate',levelM:1.25,rainMm:33,quality:'valid'},
+  {site,time,asset:'Well 07',kind:'well',vacuumKpa:-1.4,oxygenPct:3.2,methanePct:46,quality:'valid'},
+  {site,time,asset:'Aerial campaign 01',kind:'survey',fluxKgH:42,uncertaintyKgH:14,method:'Illustrative airborne campaign',quality:'valid'});
+}
+let telemetry=sampleTelemetry;
+let sensorMode='SIMULATED';
+let sensorActions=[];
+const kindFields={ambient:['ppm','x','y','windSpeed','windFrom'],flare:['flow','methanePct','efficiencyPct','hours'],leachate:['levelM','rainMm'],well:['vacuumKpa','oxygenPct','methanePct'],survey:['fluxKgH','uncertaintyKgH']};
+function validateFeed(rows){
+ if(!Array.isArray(rows)||!rows.length||rows.length>20000)throw Error('Use a JSON array with 1–20,000 records.');
+ for(const [i,row] of rows.entries()){
+  const fields=row&&Object.hasOwn(kindFields,row.kind)?kindFields[row.kind]:null;
+  const invalid=!fields||!['site','asset'].every(k=>typeof row[k]==='string'&&row[k].trim().length>0&&row[k].length<=100)||
+   typeof row.time!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(row.time)||!Number.isFinite(Date.parse(row.time))||
+   new Date(row.time).toISOString().replace('.000Z','Z')!==row.time||
+   !['valid','calibration_due','invalid'].includes(row.quality)||fields.some(k=>typeof row[k]!=='number'||!Number.isFinite(row[k])||(k!=='vacuumKpa'&&row[k]<0))||
+   ['x','y','methanePct','efficiencyPct','oxygenPct'].some(k=>row[k]>100)||row.windFrom>=360||
+   (row.kind==='survey'&&(typeof row.method!=='string'||!row.method.trim()))||
+   (row.kind==='flare'&&(typeof row.running!=='boolean'||row.hours<=0||row.hours>24||Date.parse(row.time)+row.hours*3600000>Date.parse(row.time.slice(0,10)+'T00:00:00Z')+86400000));
+  if(invalid)throw Error('Record '+(i+1)+' has an invalid or missing field. Check the sample schema and units.');
+ }
+ return rows;
+}
+function options(id,values){
+ const select=byId(id),old=select.value;
+ select.innerHTML=values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+ select.value=values.includes(old)?old:(values[0]??'');
+}
+function refreshSensorScope(resetSite=false){
+ if(resetSite)options('sensorSite',[...new Set(telemetry.map(r=>r.site))].sort());
+ const site=byId('sensorSite').value;
+ options('sensorDay',[...new Set(telemetry.filter(r=>r.site===site).map(r=>r.time.slice(0,10)))].sort().reverse());
+ renderSensors();
+}
+function sensorReport(){
+ const site=byId('sensorSite').value,day=byId('sensorDay').value;
+ const limit=Math.max(0,Number(byId('sensorLimit').value)||0);
+ const leachateLimit=Math.max(0,Number(byId('leachateLimit').value)||0);
+ const expected=Math.max(1,Math.floor(Number(byId('sensorExpected').value)||1));
+ const rows=telemetry.filter(r=>r.site===site&&r.time.startsWith(day)).sort((a,b)=>a.time.localeCompare(b.time));
+ const counts=new Map(), issues=[], valid=[];
+ const key=r=>JSON.stringify([r.site,r.asset,r.kind,r.time]);
+ function issue(id,asset,time,reason){issues.push({id,asset,time,reason});}
+ for(const r of rows)counts.set(key(r),(counts.get(key(r))??0)+1);
+ const seen=new Set();
+ const flareTimes=new Map();
+ for(const r of rows){
+  const id=key(r);
+  if(seen.has(id))continue;
+  seen.add(id);
+  if(counts.get(id)>1){issue(id,r.asset,r.time,'Duplicate key · all copies held');continue;}
+  if(r.quality!=='valid'){issue(id,r.asset,r.time,'Held · '+r.quality.replaceAll('_',' '));continue;}
+  if(r.kind==='flare'){
+   const start=Date.parse(r.time);
+   const end=start+r.hours*3600000;
+   const overlapping=rows.some(other=>other!==r&&other.kind==='flare'&&other.asset===r.asset&&other.time!==r.time&&Date.parse(other.time)<end&&start<Date.parse(other.time)+other.hours*3600000);
+   if(overlapping){issue(id,r.asset,r.time,'Overlapping flare interval held');continue;}
+   if(!r.running)issue(id,r.asset,r.time,'Flare off · investigate');
+   flareTimes.set(r.asset,(flareTimes.get(r.asset)??0)+r.hours);
+  }
+  if(r.kind==='ambient'&&r.ppm>=limit)issue(id,r.asset,r.time,'Ambient methane at or above screening threshold');
+  if(r.kind==='leachate'&&r.levelM>=leachateLimit)issue(id,r.asset,r.time,'Leachate level at or above screening threshold');
+  valid.push(r);
+ }
+ const nodes=[...new Set(telemetry.filter(r=>r.site===site&&r.kind==='ambient').map(r=>r.asset))];
+ const ambient=valid.filter(r=>r.kind==='ambient');
+ let covered=0;
+ for(const node of nodes){
+  const found=ambient.filter(r=>r.asset===node).length;
+  covered+=Math.min(found,expected);
+  if(found<expected)issue(JSON.stringify([site,node,day,'coverage']),node,day,'Ambient data gap · '+found+'/'+expected+' usable intervals');
+ }
+ const flares=valid.filter(r=>r.kind==='flare').map(r=>({...r,destroyedKg:r.running?r.flow*r.hours*r.methanePct/100*0.716*r.efficiencyPct/100:0}));
+ const flareAssets=[...new Set(telemetry.filter(r=>r.site===site&&r.kind==='flare').map(r=>r.asset))];
+ for(const asset of flareAssets)if((flareTimes.get(asset)??0)<24)issue(JSON.stringify([site,asset,day,'flare coverage']),asset,day,'Incomplete flare day · '+f(flareTimes.get(asset)??0)+'/24 usable hours');
+ return {dataset:sensorMode,site,day,limit,leachateLimit,expected,rows,ambient,flares,other:valid.filter(r=>!['ambient','flare'].includes(r.kind)),issues,nodes,covered};
+}
+function renderSensors(){
+ const r=sensorReport(), latest=new Map(r.ambient.map(row=>[row.asset,row]));
+ const actionsFor=id=>sensorActions.filter(a=>a.id===id);
+ const open=r.issues.filter(e=>actionsFor(e.id).at(-1)?.step!=='Close after retest');
+ const observed=sum(r.flares.map(x=>x.hours)), running=sum(r.flares.map(x=>x.running?x.hours:0));
+ byId('sensorCards').innerHTML=card('Ambient data coverage',r.nodes.length?f(100*r.covered/(r.expected*r.nodes.length))+'%':'Unavailable')+
+  card('Observed flare uptime',observed?f(100*running/observed)+'%':'Unavailable')+
+  card('CH₄ destroyed · observed kg',observed?f(sum(r.flares.map(x=>x.destroyedKg))):'Unavailable')+card('Open events',open.length);
+ byId('sensorMap').innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="Schematic monitoring layout" style="width:100%;height:220px;background:#edf5ee;border-radius:8px"><path d="M16 25 L62 14 L86 35 L83 77 L33 86 L13 61Z" fill="#d4e8db" stroke="#639580" stroke-dasharray="2 2"/>'+[...latest.values()].map((x,i)=>'<circle cx="'+x.x+'" cy="'+x.y+'" r="4" fill="'+(x.ppm>=r.limit?'#a34e22':'#116752')+'"><title>'+esc(x.asset+' '+f(x.ppm)+' ppm')+'</title></circle><text x="'+x.x+'" y="'+x.y+'" dy="-6" text-anchor="middle" font-size="5">'+(i+1)+'</text>').join('')+'</svg><p class="muted">Schematic coordinates · latest usable reading per node</p>'+table(['Point','Asset','CH₄ ppm'],[...latest.values()].map((x,i)=>[i+1,x.asset,f(x.ppm)]));
+ const scale=Math.max(1,r.limit,...r.ambient.map(x=>x.ppm));
+ byId('sensorTrend').innerHTML='<div class="bars">'+r.ambient.map(x=>'<div class="barrow"><span>'+esc(x.time.slice(11,16))+'</span><div class="track"><div class="fill" style="width:'+100*x.ppm/scale+'%"></div></div><span>'+f(x.ppm)+' ppm</span></div>').join('')+'</div>'+table(['UTC','Node','CH₄ ppm','Wind from / speed'],r.ambient.map(x=>[x.time.slice(11,16),x.asset,f(x.ppm),f(x.windFrom)+'° / '+f(x.windSpeed)+' m/s']));
+ byId('flareRows').innerHTML=table(['UTC','Flare','State','Dry Nm³/h','CH₄ vol %','Hours','CH₄ destroyed kg'],r.flares.map(x=>[x.time.slice(11,16),x.asset,x.running?'On':'Off',f(x.flow),f(x.methanePct),f(x.hours),f(x.destroyedKg)]));
+ byId('fieldRows').innerHTML=table(['UTC','Asset','Reading type','Observed value'],r.other.map(x=>[x.time.slice(11,16),x.asset,x.kind,x.kind==='survey'?f(x.fluxKgH)+' ± '+f(x.uncertaintyKgH)+' kg CH₄/h · '+x.method:x.kind==='leachate'?f(x.levelM)+' m level / '+f(x.rainMm)+' mm rainfall':f(x.vacuumKpa)+' kPa / '+f(x.oxygenPct)+'% O₂ / '+f(x.methanePct)+'% CH₄']));
+ byId('sensorIssues').innerHTML=table(['Asset','Timestamp','Event','Status'],r.issues.map(e=>[e.asset,e.time,e.reason,actionsFor(e.id).at(-1)?.step??'Open']));
+ const current=byId('sensorCase').value;
+ byId('sensorCase').innerHTML=open.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.asset+' · '+e.time+' · '+e.reason)+'</option>').join('');
+ if(open.some(e=>e.id===current))byId('sensorCase').value=current;
+ byId('sensorAudit').innerHTML=table(['Asset','Event time','Logged UTC','Action','Owner / reviewer','Evidence'],sensorActions.filter(a=>a.site===r.site&&a.day===r.day).map(a=>[a.asset,a.eventTime,a.at,a.step,a.owner,a.note]));
+}
+byId('sensorAction').onsubmit=e=>{
+ e.preventDefault();
+ const r=sensorReport(),id=byId('sensorCase').value;
+ const event=r.issues.find(x=>x.id===id);
+ const step=byId('sensorStep').value,owner=byId('sensorOwner').value.trim(),note=byId('sensorNote').value.trim();
+ const message=byId('sensorMessage');
+ const previous=sensorActions.filter(a=>a.id===id).at(-1)?.step;
+ if(!event||!owner||!['Assign','Record corrective work','Close after retest'].includes(step)||(step==='Assign'&&previous)||(step==='Record corrective work'&&(previous!=='Assign'||!note))||(step==='Close after retest'&&(previous!=='Record corrective work'||!note))){
+  message.textContent='Select an open event. Assign it first, then record corrective work and enter evidence for the retest or data-quality check.';return;
+ }
+ sensorActions.push({id,site:r.site,day:r.day,reason:event.reason,asset:event.asset,eventTime:event.time,at:new Date().toISOString(),step,owner,note});
+ renderSensors();message.textContent=step+' recorded for '+event.asset+'.';
+};
+byId('sensorSite').onchange=()=>refreshSensorScope();
+byId('sensorDay').onchange=renderSensors;
+byId('sensorLimit').oninput=renderSensors;
+byId('sensorExpected').oninput=renderSensors;
+byId('leachateLimit').oninput=renderSensors;
+byId('sampleFeed').onclick=()=>download('Deglos_Sample_Telemetry.json',JSON.stringify(sampleTelemetry,null,2),'application/json');
+byId('sensorExport').onclick=()=>download('GCFT_Monitoring_Pack.json',JSON.stringify({...sensorReport(),actions:sensorActions,sourceBatch:telemetry},null,2),'application/json');
+function loadSensorBatch(rows,mode){
+ telemetry=validateFeed(rows);sensorMode=mode;sensorActions=[];refreshSensorScope(true);if(byId('overviewHistory').childNodes.length)renderOverview();
+}
+byId('sensorReload').onclick=()=>{loadSensorBatch(sampleTelemetry,'SIMULATED');byId('sensorMessage').textContent='Demo feed restored.';};
+byId('sensorImport').onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  if(file.size>10000000)throw Error('Choose a JSON file under 10 MB.');
+  loadSensorBatch(JSON.parse(await file.text()),'USER IMPORT · UNVERIFIED');
+  byId('sensorMessage').textContent='Imported '+telemetry.length+' readings. Review data quality before using the results.';
+ }catch(error){byId('sensorMessage').textContent='Import failed: '+error.message;}
+ finally{e.target.value='';}
+};
+loadSensorBatch(sampleTelemetry,'SIMULATED');
+function renderBuyerValue(){
+ const [before,after,rate]=['buyerBefore','buyerAfter','buyerRate'].map(id=>{
+  const n=Number(byId(id).value);
+  return Number.isFinite(n)?Math.max(0,n):0;
+ });
+ const annual=(before-after)*12;
+ byId('buyerValue').textContent=annual>=0
+  ? f(annual)+' hours returned per year · EC$'+f(annual*rate)+' in staff capacity'
+  : f(-annual)+' additional hours per year · EC$'+f(-annual*rate)+' in staff capacity required';
+}
+['buyerBefore','buyerAfter','buyerRate'].forEach(id=>byId(id).addEventListener('input',renderBuyerValue));
+renderBuyerValue();
+function overviewBars(rows,format){
+ const maximum=Math.max(1,...rows.map(([,value])=>value));
+ return '<div class="summary-bars">'+rows.map(([label,value])=>'<div><span>'+esc(label)+'</span><div class="summary-track" aria-hidden="true"><div style="width:'+100*Math.max(0,value)/maximum+'%"></div></div><strong>'+esc(format(value))+'</strong></div>').join('')+'</div>';
+}
+function renderOverview(){
+ const waste=results(periods);
+ const sensor=sensorReport();
+ const climate=showClimate().calculated;
+ const coverage=sensor.nodes.length?f(100*sensor.covered/(sensor.expected*sensor.nodes.length))+'%':'Unavailable';
+ byId('overviewCards').innerHTML=card('Published disposal · 2018/19',f(totals.at(-1))+' tons')+
+  card('Confirmed diversion · sample',f(sum(waste.map(r=>r.diverted)))+' t')+
+  card('Ambient coverage · selected feed',coverage)+card('Potential credits · scenario',f(climate.credits)+'/year');
+ byId('overviewWaste').innerHTML=overviewBars(waste.map(r=>[r.period,r.reported]),n=>f(n)+' t')+
+  '<p class="muted">Sample variance across three periods · '+f(sum(waste.map(r=>r.variance)))+' t</p>';
+ byId('overviewCarbon').innerHTML=overviewBars(climate.cases.map(c=>[c.key==='mid'?'Base':c.key[0].toUpperCase()+c.key.slice(1),c.gross]),n=>'US$'+f(n));
+}
+const chartMin=40000, chartMax=65000;
+const points=totals.map((n,i)=>[48+i*21,148-(n-chartMin)/(chartMax-chartMin)*120]);
+byId('overviewHistory').innerHTML='<div class="summary-chart"><h3>15 years of disposal at Deglos</h3><p>Published historical series · source tons</p>'+
+ '<svg viewBox="0 0 366 183" role="img" aria-label="Annual published disposal from fiscal 2004/05 through 2018/19. Latest value 58,092.2 source tons.">'+
+ [40000,50000,60000].map(n=>{const y=148-(n-chartMin)/(chartMax-chartMin)*120;return '<line x1="48" y1="'+y+'" x2="342" y2="'+y+'" stroke="#55796d"/><text x="2" y="'+(y+4)+'" fill="#d7eae0" font-size="11">'+n/1000+'k</text>';}).join('')+
+ '<polygon points="48,148 '+points.map(p=>p.join(',')).join(' ')+' 342,148" fill="#337660" fill-opacity=".55"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#9ce4b7" stroke-width="3" stroke-linejoin="round"/>'+
+ points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===14?5:2.6)+'" fill="#c5f4c8"><title>'+year(i)+' · '+f(totals[i])+'</title></circle>').join('')+
+ '<g fill="#d7eae0" font-size="11"><text x="48" y="169">2004/05</text><text x="188" y="169" text-anchor="middle">2011/12</text><text x="342" y="169" text-anchor="end">2018/19</text></g></svg><a href="#baseline">Explore the source data</a></div>';
+renderOverview();
+document.addEventListener('input',event=>{
+ if(event.target.id.startsWith('cl-')||['sensorExpected','sensorLimit'].includes(event.target.id))renderOverview();
+});
+document.addEventListener('change',event=>{
+ if(['sensorSite','sensorDay'].includes(event.target.id))renderOverview();
+});
+</script>
+</body>
+</html>
